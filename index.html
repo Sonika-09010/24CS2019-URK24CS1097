@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Hello Sonika</h1>
+        <h2>Welcome</h2>
+
+        <form action="/addStudent" method="POST">
+            <label>Name</label>
+            <input type="text" name="name" required>
+
+            <label>RegNo</label>
+            <input type="text" name="regno" required>
+
+            <label>CGPA</label>
+            <input type="text" name="cgpa" required>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>RegNo</th>
+                <th>CGPA</th>
+                <th>Action</th>
+            </tr>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.regno }}</td>
+                <td>{{ student.cgpa }}</td>
+                <td>
+                    <a href="/delete/{{ student.name }}" class="delete-btn">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
